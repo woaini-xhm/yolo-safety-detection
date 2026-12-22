@@ -1,0 +1,48 @@
+# YOLOv8s + CBAM for safety helmet detection.
+# CBAM is inserted after the P3/P4 C2f blocks and after SPPF (P5).
+# The file name selects the "s" scale. CBAM channel values below are written for
+# the s-width (0.5) because Ultralytics does not scale unknown custom modules.
+# The other scales are kept only for reference and are not used by this project.
+
+nc: 3
+scales:
+  n: [0.33, 0.25, 1024]
+  s: [0.33, 0.50, 1024]
+  m: [0.67, 0.75, 768]
+  l: [1.00, 1.00, 512]
+  x: [1.00, 1.25, 512]
+
+backbone:
+  # [from, repeats, module, args]
+  - [-1, 1, Conv, [64, 3, 2]]            # 0  P1/2
+  - [-1, 1, Conv, [128, 3, 2]]           # 1  P2/4
+  - [-1, 3, C2f, [128, True]]            # 2
+  - [-1, 1, Conv, [256, 3, 2]]           # 3  P3/8
+  - [-1, 6, C2f, [256, True]]            # 4
+  - [-1, 1, CBAM, [128]]                 # 5  channel + spatial attention at P3
+  - [-1, 1, Conv, [512, 3, 2]]           # 6  P4/16
+  - [-1, 6, C2f, [512, True]]            # 7
+  - [-1, 1, CBAM, [256]]                 # 8  attention at P4
+  - [-1, 1, Conv, [1024, 3, 2]]          # 9  P5/32
+  - [-1, 3, C2f, [1024, True]]           # 10
+  - [-1, 1, SPPF, [1024, 5]]             # 11
+  - [-1, 1, CBAM, [512]]                 # 12 attention at P5
+
+head:
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]   # 13
+  - [[-1, 8], 1, Concat, [1]]                   # 14 cat backbone P4 (attention-enhanced)
+  - [-1, 3, C2f, [512]]                         # 15
+
+  - [-1, 1, nn.Upsample, [None, 2, "nearest"]]  # 16
+  - [[-1, 5], 1, Concat, [1]]                   # 17 cat backbone P3 (attention-enhanced)
+  - [-1, 3, C2f, [256]]                         # 18 P3 output
+
+  - [-1, 1, Conv, [256, 3, 2]]                  # 19
+  - [[-1, 15], 1, Concat, [1]]                  # 20 cat head P4
+  - [-1, 3, C2f, [512]]                         # 21 P4 output
+
+  - [-1, 1, Conv, [512, 3, 2]]                  # 22
+  - [[-1, 12], 1, Concat, [1]]                  # 23 cat backbone P5 (attention-enhanced)
+  - [-1, 3, C2f, [1024]]                        # 24 P5 output
+
+  - [[18, 21, 24], 1, Detect, [nc]]             # 25 Detect(P3, P4, P5)

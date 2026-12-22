@@ -1,0 +1,17 @@
+# Core runtime
+torch>=2.2.0
+torchvision>=0.17.0
+ultralytics>=8.2.0
+opencv-python>=4.9.0
+numpy>=1.24.0
+pandas>=2.0.0
+pillow>=10.0.0
+PyYAML>=6.0
+tqdm>=4.66.0
+
+# Web demo
+gradio>=6.0.0
+
+# Experiments and report figures
+matplotlib>=3.7.0
+seaborn>=0.13.0

@@ -1,0 +1,194 @@
+{
+  "baseline_yolov8s": {
+    "metrics": {
+      "weights": "runs\\detect\\baseline_yolov8s\\weights\\best.pt",
+      "split": "test",
+      "mAP50": 0.8857927606035357,
+      "mAP50_95": 0.4467329879888783,
+      "precision": 0.9051868847868535,
+      "recall": 0.8370440654058937,
+      "per_class": [
+        {
+          "class_id": 0,
+          "name": "person",
+          "ap50": 0.8148124740152849,
+          "ap": 0.46042766553097597
+        },
+        {
+          "class_id": 1,
+          "name": "helmet",
+          "ap50": 0.9457011213266755,
+          "ap": 0.4930728978263674
+        },
+        {
+          "class_id": 2,
+          "name": "no-helmet",
+          "ap50": 0.8968646864686469,
+          "ap": 0.3866984006092917
+        }
+      ],
+      "speed_ms": {
+        "preprocess": 1.6041752294084022,
+        "inference": 6.582271559628521,
+        "loss": 0.0028954129965138545,
+        "postprocess": 2.7620458716169907
+      },
+      "save_dir": "C:\\yzx\\Desktop\\人工智能大作业\\yolo-safety-detection\\runs\\val\\baseline_yolov8s_test"
+    },
+    "benchmark": {
+      "weights": "runs\\detect\\baseline_yolov8s\\weights\\best.pt",
+      "params": 11136761,
+      "params_m": 11.136761,
+      "gflops": 28.6463488,
+      "fps_model_only": 69.02389717823067,
+      "fps_end_to_end": 66.6549709412779,
+      "runs": 50,
+      "device": "0",
+      "cuda_available": true
+    }
+  },
+  "helmet_yolov8s_cbam": {
+    "metrics": {
+      "weights": "runs\\detect\\helmet_yolov8s_cbam\\weights\\best.pt",
+      "split": "test",
+      "mAP50": 0.8938761790512828,
+      "mAP50_95": 0.4523911046802362,
+      "precision": 0.8572306624548361,
+      "recall": 0.8921391457331104,
+      "per_class": [
+        {
+          "class_id": 0,
+          "name": "person",
+          "ap50": 0.7959135584964077,
+          "ap": 0.453923815529569
+        },
+        {
+          "class_id": 1,
+          "name": "helmet",
+          "ap50": 0.9451209192515002,
+          "ap": 0.4892533939826538
+        },
+        {
+          "class_id": 2,
+          "name": "no-helmet",
+          "ap50": 0.9405940594059408,
+          "ap": 0.4139961045284856
+        }
+      ],
+      "speed_ms": {
+        "preprocess": 3.207575229430195,
+        "inference": 6.2389146789444885,
+        "loss": 0.0016220184171213468,
+        "postprocess": 4.280335779719422
+      },
+      "save_dir": "C:\\yzx\\Desktop\\人工智能大作业\\yolo-safety-detection\\runs\\val\\helmet_yolov8s_cbam_test"
+    },
+    "benchmark": {
+      "weights": "runs\\detect\\helmet_yolov8s_cbam\\weights\\best.pt",
+      "params": 11180962,
+      "params_m": 11.180962,
+      "gflops": 28.651036224,
+      "fps_model_only": 57.17605192578169,
+      "fps_end_to_end": 56.295852268234,
+      "runs": 50,
+      "device": "0",
+      "cuda_available": true
+    }
+  },
+  "scale_yolov8n": {
+    "metrics": {
+      "weights": "runs\\detect\\scale_yolov8n\\weights\\best.pt",
+      "split": "test",
+      "mAP50": 0.8919585735756795,
+      "mAP50_95": 0.4688948867273042,
+      "precision": 0.8871775085252044,
+      "recall": 0.8661291516740607,
+      "per_class": [
+        {
+          "class_id": 0,
+          "name": "person",
+          "ap50": 0.8119840430715825,
+          "ap": 0.4671469579092308
+        },
+        {
+          "class_id": 1,
+          "name": "helmet",
+          "ap50": 0.939962077337565,
+          "ap": 0.4935173501180209
+        },
+        {
+          "class_id": 2,
+          "name": "no-helmet",
+          "ap50": 0.9239296003178913,
+          "ap": 0.4460203521546612
+        }
+      ],
+      "speed_ms": {
+        "preprocess": 5.186887156114691,
+        "inference": 4.462835779589806,
+        "loss": 0.0017422020174733815,
+        "postprocess": 3.48284128447781
+      },
+      "save_dir": "C:\\yzx\\Desktop\\人工智能大作业\\yolo-safety-detection\\runs\\val\\scale_yolov8n_test"
+    },
+    "benchmark": {
+      "weights": "runs\\detect\\scale_yolov8n\\weights\\best.pt",
+      "params": 3138489,
+      "params_m": 3.138489,
+      "gflops": 8.7516032,
+      "fps_model_only": 67.4924320730283,
+      "fps_end_to_end": 67.28843875664512,
+      "runs": 50,
+      "device": "0",
+      "cuda_available": true
+    }
+  },
+  "baseline_no_aug": {
+    "metrics": {
+      "weights": "runs\\detect\\baseline_no_aug\\weights\\best.pt",
+      "split": "test",
+      "mAP50": 0.8912520515757879,
+      "mAP50_95": 0.46026273594075884,
+      "precision": 0.8792641925229631,
+      "recall": 0.8180133245632093,
+      "per_class": [
+        {
+          "class_id": 0,
+          "name": "person",
+          "ap50": 0.790439845488622,
+          "ap": 0.4508103786190535
+        },
+        {
+          "class_id": 1,
+          "name": "helmet",
+          "ap50": 0.9539941462532121,
+          "ap": 0.49554746858474363
+        },
+        {
+          "class_id": 2,
+          "name": "no-helmet",
+          "ap50": 0.9293221629855296,
+          "ap": 0.4344303606184795
+        }
+      ],
+      "speed_ms": {
+        "preprocess": 3.0125339449823345,
+        "inference": 7.599909174541191,
+        "loss": 0.0013422016417522222,
+        "postprocess": 3.7494284407088294
+      },
+      "save_dir": "C:\\yzx\\Desktop\\人工智能大作业\\yolo-safety-detection\\runs\\val\\baseline_no_aug_test"
+    },
+    "benchmark": {
+      "weights": "runs\\detect\\baseline_no_aug\\weights\\best.pt",
+      "params": 11136761,
+      "params_m": 11.136761,
+      "gflops": 28.6463488,
+      "fps_model_only": 63.44613252078103,
+      "fps_end_to_end": 63.162559459151495,
+      "runs": 50,
+      "device": "0",
+      "cuda_available": true
+    }
+  }
+}

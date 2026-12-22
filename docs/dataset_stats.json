@@ -1,0 +1,56 @@
+{
+  "images": {
+    "train": 761,
+    "val": 218,
+    "test": 109
+  },
+  "instances": {
+    "train": {
+      "person": 943,
+      "helmet": 1053,
+      "no-helmet": 63
+    },
+    "val": {
+      "person": 274,
+      "helmet": 285,
+      "no-helmet": 27
+    },
+    "test": {
+      "person": 142,
+      "helmet": 162,
+      "no-helmet": 16
+    }
+  },
+  "images_with_class": {
+    "train": {
+      "person": 579,
+      "helmet": 698,
+      "no-helmet": 44
+    },
+    "val": {
+      "person": 155,
+      "helmet": 195,
+      "no-helmet": 18
+    },
+    "test": {
+      "person": 78,
+      "helmet": 98,
+      "no-helmet": 12
+    }
+  },
+  "boxes_per_image": {
+    "train": 2.706,
+    "val": 2.688,
+    "test": 2.936
+  },
+  "scale": {
+    "small": 188,
+    "medium": 1273,
+    "large": 1504
+  },
+  "total_instances": {
+    "person": 1359,
+    "helmet": 1500,
+    "no-helmet": 106
+  }
+}

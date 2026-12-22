@@ -1,0 +1,41 @@
+# Python caches
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Datasets (download separately; see datasets/README.md)
+dataset/
+dataset_repo/
+datasets/images/
+datasets/labels/
+downloads/
+*.zip
+*.tar.gz
+
+# Training outputs and weights
+runs/
+weights/*
+!weights/README.md
+logs/
+*.pt
+*.pth
+*.onnx
+*.engine
+*.torchscript
+
+# IDE / OS
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+*.log
+
+# Local reports in progress
+*.univer
+renders/
