@@ -22,7 +22,7 @@
 - **三目标检测**：识别 `person`、`helmet`、`no-helmet` 三类目标。
 - **CBAM 改进**：在 YOLOv8s 的 P3、P4、P5 三个特征层插入通道与空间注意力，参数量仅增加约 4.4 万。
 - **可解释判定**：根据每个人框的头部候选区与安全帽/未戴帽头部框做一对一空间关联，输出 `safe`、`violation`、`unknown`。
-- **完整应用**：支持图片上传、摄像头拍摄、视频逐帧处理，提供中文报告、状态统计和 CSV 违规日志。
+- **完整应用**：支持图片上传、摄像头拍摄、视频逐帧处理，输出浏览器可播放的 H.264 标注视频，提供中文报告、状态统计和 CSV 违规日志。
 - **可复现实验**：配置、随机种子、训练参数、数据统计、测试评估和复杂指标脚本齐全。
 
 ## 实测结果
@@ -41,7 +41,7 @@ CBAM 模型使 `no-helmet` 类 AP@0.5 从 89.7% 提升到 94.1%，同时带来�
 ### 1. 环境安装
 
 ```bash
-git clone https://github.com/Seckill520/yolo-safety-detection.git
+git clone https://github.com/woaini-xhm/yolo-safety-detection.git
 cd yolo-safety-detection
 conda create -n safety python=3.10 -y
 conda activate safety
@@ -49,6 +49,10 @@ pip install -r requirements.txt
 ```
 
 本项目在 Python 3.13、PyTorch 2.11.0+cu128、Ultralytics 8.4.253、Gradio 6.34 上验证。
+
+> 视频输出由 `utils/pipeline.py` 中的 `H264VideoWriter` 完成：它通过 `imageio-ffmpeg`
+> 自带的 FFmpeg libx264 编码 H.264（yuv420p + faststart）MP4，可直接在 Chromium/Edge
+> 和 Gradio 视频组件中播放。`requirements.txt` 已包含 `imageio-ffmpeg`，无需单独安装系统 FFmpeg。
 
 > Windows + PyTorch CUDA wheel 若导入 `torch` 时提示缺少 `caffe2_nvrtc.dll`，可额外安装
 > `pip install nvidia-cuda-nvrtc-cu12==12.8.93`，并把其 `bin` 目录加入 `PATH`。本项目开发机上
@@ -199,7 +203,7 @@ P3 C2f → CBAM(128) → P4 Conv → P4 C2f → CBAM(256)
 
 ## 模型权重
 
-仓库不提交 `.pt` 权重。最优权重已上传到 [v1.0.0 Release](https://github.com/Seckill520/yolo-safety-detection/releases/tag/v1.0.0)，下载后放到：
+仓库不提交 `.pt` 权重。最优权重已上传到 [v1.0.0 Release](https://github.com/woaini-xhm/yolo-safety-detection/releases/tag/v1.0.0)，下载后放到：
 
 ```text
 weights/helmet_yolov8s_cbam_best.pt

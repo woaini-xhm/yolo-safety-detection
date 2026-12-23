@@ -95,8 +95,11 @@ def refresh_log():
     import csv
 
     with path.open(encoding="utf-8", newline="") as handle:
-        rows = list(csv.reader(handle))[-30:]
-    return rows
+        rows = list(csv.reader(handle))
+    if not rows:
+        return []
+    # The first row is the CSV header; the Dataframe supplies its own headers.
+    return rows[1:][-30:]
 
 
 CSS = """
