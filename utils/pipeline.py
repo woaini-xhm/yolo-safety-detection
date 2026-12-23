@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import csv
+import subprocess
 import time
 from datetime import datetime
 from pathlib import Path
@@ -147,6 +148,112 @@ def append_incident_log(
     return log_path
 
 
+class H264VideoWriter:
+    """Write BGR frames as browser-playable H.264/MP4 using bundled FFmpeg.
+
+    OpenCV's ``mp4v`` writer produces MPEG-4 Part 2 video, which Chromium-based
+    browsers cannot decode in a Gradio ``gr.Video`` component. This writer pipes
+    raw frames to the libx264 encoder shipped with ``imageio-ffmpeg`` and
+    produces H.264 (``yuv420p``) with ``+faststart`` for web playback.
+    """
+
+    def __init__(self, output: str | Path, fps: float, width: int, height: int) -> None:
+        try:
+            import imageio_ffmpeg
+        except ImportError as exc:  # pragma: no cover - depends on environment
+            raise RuntimeError(
+                "视频输出需要 imageio-ffmpeg，请先执行: pip install imageio-ffmpeg"
+            ) from exc
+
+        if width <= 0 or height <= 0:
+            raise ValueError(f"无效的视频尺寸：{width}x{height}")
+
+        self.output = Path(output)
+        self.output.parent.mkdir(parents=True, exist_ok=True)
+        self.width = int(width)
+        self.height = int(height)
+        self.fps = float(fps) if fps and fps > 0 else 25.0
+        self._pad_bottom = self.height % 2
+        self._pad_right = self.width % 2
+        self._process: Optional[subprocess.Popen] = None
+
+        command = [
+            imageio_ffmpeg.get_ffmpeg_exe(),
+            "-y",
+            "-loglevel",
+            "error",
+            "-f",
+            "rawvideo",
+            "-vcodec",
+            "rawvideo",
+            "-pix_fmt",
+            "bgr24",
+            "-s",
+            f"{self.width}x{self.height}",
+            "-r",
+            f"{self.fps:.6f}",
+            "-i",
+            "-",
+            "-an",
+            "-c:v",
+            "libx264",
+            "-preset",
+            "veryfast",
+            "-crf",
+            "23",
+            "-pix_fmt",
+            "yuv420p",
+            "-movflags",
+            "+faststart",
+            str(self.output),
+        ]
+        creationflags = getattr(subprocess, "CREATE_NO_WINDOW", 0)
+        self._process = subprocess.Popen(
+            command,
+            stdin=subprocess.PIPE,
+            stdout=subprocess.DEVNULL,
+            stderr=subprocess.PIPE,
+            creationflags=creationflags,
+        )
+
+    def write(self, frame: np.ndarray) -> None:
+        if self._process is None or self._process.stdin is None:
+            raise RuntimeError("视频写入器已关闭。")
+        if frame.ndim != 3 or frame.shape[0] != self.height or frame.shape[1] != self.width:
+            raise ValueError(
+                f"帧尺寸不匹配：期望 {self.width}x{self.height}，实际 {frame.shape}"
+            )
+        if self._pad_bottom or self._pad_right:
+            # yuv420p (4:2:0) requires even width and height.
+            frame = cv2.copyMakeBorder(
+                frame,
+                0,
+                self._pad_bottom,
+                0,
+                self._pad_right,
+                cv2.BORDER_CONSTANT,
+                value=(0, 0, 0),
+            )
+        self._process.stdin.write(np.ascontiguousarray(frame, dtype=np.uint8).tobytes())
+
+    def release(self) -> None:
+        process = self._process
+        if process is None:
+            return
+        self._process = None
+        try:
+            if process.stdin is not None and not process.stdin.closed:
+                process.stdin.close()
+            stderr = process.stderr.read().decode("utf-8", "replace") if process.stderr else ""
+            returncode = process.wait()
+            if returncode != 0:
+                raise RuntimeError(f"FFmpeg H.264 编码失败（退出码 {returncode}）：{stderr[-1000:]}")
+        finally:
+            if process.poll() is None:
+                process.kill()
+                process.wait()
+
+
 def process_video(
     model: YOLO,
     source: str | Path,
@@ -169,12 +276,8 @@ def process_video(
 
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)
-    writer = cv2.VideoWriter(
-        str(output),
-        cv2.VideoWriter_fourcc(*"mp4v"),
-        fps_in,
-        (width, height),
-    )
+    # H.264 keeps the annotated result playable in the Gradio/Chromium video player.
+    writer = H264VideoWriter(output, fps_in, width, height)
 
     frames = 0
     max_violation = 0

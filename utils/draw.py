@@ -108,14 +108,21 @@ def draw_results(
         cv2.LINE_AA,
     )
     if fps is not None:
-        cv2.putText(
-            output,
-            f"FPS {fps:.1f}",
-            (max(12, w - 110), 26),
-            cv2.FONT_HERSHEY_SIMPLEX,
-            0.55,
-            (80, 255, 120),
-            1,
-            cv2.LINE_AA,
-        )
+        fps_text = f"FPS {fps:.1f}"
+        summary_width = cv2.getTextSize(summary, cv2.FONT_HERSHEY_SIMPLEX, 0.58, 1)[0][0]
+        fps_width = cv2.getTextSize(fps_text, cv2.FONT_HERSHEY_SIMPLEX, 0.55, 1)[0][0]
+        fps_x = w - fps_width - 12
+        # Only draw FPS when it fits to the right of the summary; on small
+        # images (e.g. 416x416) the two strings would otherwise overlap.
+        if fps_x >= 12 + summary_width + 12:
+            cv2.putText(
+                output,
+                fps_text,
+                (fps_x, 26),
+                cv2.FONT_HERSHEY_SIMPLEX,
+                0.55,
+                (80, 255, 120),
+                1,
+                cv2.LINE_AA,
+            )
     return output
