@@ -14,7 +14,7 @@ if str(ROOT) not in sys.path:
     sys.path.insert(0, str(ROOT))
 
 from utils.draw import draw_results  # noqa: E402
-from utils.pipeline import analyze_frame, load_model  # noqa: E402
+from utils.pipeline import H264VideoWriter, analyze_frame, load_model  # noqa: E402
 
 STEMS = [
     "helmet-8-_jpg.rf.121938a55a8efd4ebc1dc77d752929f6",
@@ -41,9 +41,8 @@ def main() -> None:
     fps = 6
     writer_path = ROOT / "assets" / "demo.mp4"
     writer_path.parent.mkdir(parents=True, exist_ok=True)
-    writer = cv2.VideoWriter(
-        str(writer_path), cv2.VideoWriter_fourcc(*"mp4v"), fps, (width, height)
-    )
+    # H.264 output plays directly in browsers and the Gradio video component.
+    writer = H264VideoWriter(writer_path, fps, width, height)
 
     for stem in STEMS:
         image_path = ROOT / "dataset" / "images" / "test" / f"{stem}.jpg"
