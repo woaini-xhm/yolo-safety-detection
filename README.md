@@ -203,7 +203,7 @@ P3 C2f → CBAM(128) → P4 Conv → P4 C2f → CBAM(256)
 
 ## 模型权重
 
-仓库不提交 `.pt` 权重。最优权重已上传到 [v1.0.0 Release](https://github.com/woaini-xhm/yolo-safety-detection/releases/tag/v1.0.0)，下载后放到：
+仓库不提交 `.pt` 权重。最优权重已上传到 [v1.0.0 Release](https://github.com/Seckill520/yolo-safety-detection/releases/tag/v1.0.0)，下载后放到：
 
 ```text
 weights/helmet_yolov8s_cbam_best.pt
